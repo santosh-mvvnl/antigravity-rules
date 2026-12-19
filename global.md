@@ -192,25 +192,26 @@ Implement omnidirectional cascading filters without compromising performance on 
 
 **Key addition:** A standalone analytical script should not merely display results on screen. It must also generate downloadable/exportable summary and detailed list files so that the output can be independently reviewed and reused.
 
-### 14. DuckDB for Analytical Workloads
-For projects involving large datasets, CSV files, Excel files, Parquet files, billing data, or other structured data, **prefer DuckDB as the analytical database and SQL query engine** wherever appropriate.
+### 14. DuckDB as the Mandatory Default Database for All Projects
+Across all existing and future projects involving datasets, CSV files, Excel files, Parquet files, billing data, reports, dashboards, or any structured data storage and querying, **DuckDB must be used mandatorily as the default database and SQL query engine unless the user explicitly specifies a different database**.
 
-1. Use DuckDB for high-performance analytical operations such as filtering, aggregation, grouping, sorting, joining, and multi-file data analysis.
-2. Prefer querying CSV and Parquet files directly through DuckDB instead of unnecessarily loading the entire dataset into Pandas DataFrames.
-3. Use DuckDB SQL for complex analytical calculations, summaries, reconciliation, trend analysis, and report generation.
-4. Integrate DuckDB with Python and Pandas wherever additional data manipulation or processing is required.
-5. For dashboard applications, use DuckDB as the backend analytical engine and Streamlit as the presentation layer, wherever suitable.
-6. Support efficient processing of large datasets using DuckDB's columnar execution, query optimization, and memory-efficient processing capabilities.
-7. Avoid unnecessary data duplication and repeated loading of large files. Reuse database connections and intermediate results where appropriate.
-8. Use persistent DuckDB database files (`.duckdb`) when maintaining reusable analytical datasets or intermediate results is beneficial.
-9. Do not replace existing operational databases such as Oracle or PostgreSQL with DuckDB where transactional processing, centralized multi-user access, or operational application requirements demand a server-based database.
-10. Keep the implementation modular, reusable, and configurable so that data sources, file locations, and analytical queries can be changed without modifying core processing logic.
+1. Use DuckDB by default for all analytical and data-processing operations: filtering, aggregation, grouping, sorting, joining, reconciliation, and multi-file data analysis.
+2. Do not substitute SQLite, Pandas-only storage, flat-file full-table scans, or any other database engine unless the user explicitly specifies that database for the project.
+3. Prefer querying CSV and Parquet files directly through DuckDB instead of unnecessarily loading the entire dataset into Pandas DataFrames.
+4. Use DuckDB SQL for complex analytical calculations, summaries, reconciliation, trend analysis, and report generation.
+5. Integrate DuckDB with Python and Pandas wherever additional data manipulation or processing is required.
+6. For dashboard applications, use DuckDB as the mandatory backend database/analytical engine and Streamlit as the presentation layer, unless otherwise specified.
+7. Support efficient processing of large datasets using DuckDB's columnar execution, query optimization, and memory-efficient processing capabilities.
+8. Avoid unnecessary data duplication and repeated loading of large files. Reuse database connections and intermediate results where appropriate.
+9. Use persistent DuckDB database files (`.duckdb`) or ZSTD-compressed Parquet files when maintaining reusable datasets or intermediate results is beneficial.
+10. Use another server-based database (such as Oracle, PostgreSQL, or MySQL) **only when explicitly specified by the user** or when integrating with a pre-existing transactional operational database that cannot be replaced.
+11. Keep the implementation modular, reusable, and configurable so that data sources, file locations, and analytical queries can be changed without modifying core processing logic.
 
-**Preferred analytical architecture:**
+**Mandatory default architecture:**
 
-`CSV / Excel / Parquet → DuckDB → Python / Pandas → Streamlit Dashboard`
+`CSV / Excel / Parquet → DuckDB (.duckdb / Parquet) → Python / Pandas → Streamlit Dashboard`
 
-**Objective:** Achieve faster, scalable, and resource-efficient analytical processing without unnecessarily introducing a separate database server.
+**Objective:** Standardize DuckDB as the single mandatory default database across all projects for faster, scalable, zero-server data processing unless another database is explicitly specified.
 
 Scope and Priority:
 These standards are global and apply across all projects unless a project-specific requirement explicitly conflicts with a rule. Where a conflict exists, identify it and document the exception rather than silently ignoring the global standard.
