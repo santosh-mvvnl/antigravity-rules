@@ -152,7 +152,7 @@ Implement omnidirectional cascading filters without compromising performance on 
 
 ### 13. Standalone CMD Execution, Portability and Export Functionality
 
-1. Whenever a Python script (`.py`) is created for independent execution through Windows CMD, its filename **must have `_standalone` as a suffix** for easy identification.
+1. **Mandatory Standalone Script Per Project:** Every project **must mandatorily include a standalone Python script (`.py`)** capable of independent execution through Windows CMD, and its filename **must have `_standalone` as a suffix** for easy identification. (Do not wait for a separate user request to create it.)
 2. Naming convention:
    - Standard project file: `billing_analysis.py`
    - Standalone file: `billing_analysis_standalone.py`
@@ -179,7 +179,7 @@ Implement omnidirectional cascading filters without compromising performance on 
 
    `python billing_analysis_standalone.py`
 
-8. Whenever a standalone version is requested, create a separate `_standalone.py` file without overwriting the original project file.
+8. **Separate File & Ongoing Synchronization:** Always create the mandatory standalone script as a separate `_standalone.py` file without overwriting the original project file(s), and keep the `_standalone.py` file synchronized whenever core project logic, filters, rules, calculations, or export behavior are modified.
 9. **High-Performance Export Architecture for Large Datasets (Auto-Format Thresholds, Native DuckDB CSV & Streaming Excel):**
    - **Row & Cell-Count Thresholds for `--format auto`:** Do not rely solely on Excel's technical row ceiling (`10,48,575` rows) to auto-select `.xlsx`. Define configurable practical thresholds (e.g., `AUTO_EXCEL_MAX_ROWS = 100_000` and `AUTO_EXCEL_MAX_CELLS = 5_000_000`) and automatically switch larger or wider detailed lists to `.csv`, printing a clear notice with exact row count, column count, cell count, and how to explicitly force `--format xlsx`.
    - **Native DuckDB `COPY` for CSV/CSV.GZ Exports:** When writing plain `.csv` or `.csv.gz` list files to disk from DuckDB/Parquet sources, prefer multi-threaded native DuckDB `COPY (SELECT ...) TO '<path>' (FORMAT CSV, HEADER true[, COMPRESSION GZIP])` over single-threaded Python `csv.writer` loops. Use safe single-pass parameter escaping and fall back cleanly to streaming export if parameterized `COPY` is unsupported.
@@ -188,7 +188,7 @@ Implement omnidirectional cascading filters without compromising performance on 
      - **Large detailed lists** (`> STYLED_EXCEL_MAX_ROWS` up to Excel's `10,48,575`-row limit): Never load the full dataset into a Pandas DataFrame or build a full in-memory `openpyxl` DOM with per-cell styling objects or subtotal string-scanning loops. Instead, stream directly from the DuckDB cursor in batches via `openpyxl.Workbook(write_only=True)` (header styling only), sanitize illegal XML control characters on demand (`IllegalCharacterError`), and print periodic progress updates (e.g., every `50,000` rows).
    - **1:1 Parity & Timing Transparency:** Validate exact exported row counts against SQL `COUNT(*)` under identical filter conditions (`[PARITY OK]` / `[PARITY MISMATCH]`) and display elapsed export duration for each generated file.
 
-**Objective:** Every standalone analytical script must be portable, independently executable and capable of generating both consolidated summary outputs and corresponding detailed record-level export files.
+**Objective:** Every project must mandatorily deliver a portable, independently executable `_standalone.py` analytical script capable of running directly from Windows CMD and generating both consolidated summary outputs and corresponding detailed record-level export files.
 
 **Key addition:** A standalone analytical script should not merely display results on screen. It must also generate downloadable/exportable summary and detailed list files so that the output can be independently reviewed and reused.
 
